@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSoft IT Consulting (Finsoftindo) — Ideas. Systems. Real Impact.</title>
+  <meta name="description" content="Finsoftindo (FinSoft IT Consulting) adalah studio pengembangan perangkat lunak dan konsultasi IT yang dipimpin Muhammad Rizky Arifin, berpengalaman lebih dari 10 tahun di industri IT dan Senior Android Engineer di Audiospace, Swiss." />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F203D',
+            royal: '#0B63CE',
+            cyanbrand: '#1993F0',
+            surface: '#F7F9FC',
+            line: '#E5EAF0',
+            ink: '#0F203D',
+            muted: '#526075'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F203D;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle architectural grid overlay for top edge of studio portrait */
+    .portrait-grid-fade {
+      background-image:
+        linear-gradient(to right, rgba(15, 32, 61, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 32, 61, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.15) 35%, transparent 65%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.15) 35%, transparent 65%);
+    }
+  </style>
+</head>
+<body class="bg-white text-ink selection:bg-royal selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER                                                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Official FinSoft SVG Logo -->
+        <a href="#" class="flex items-center gap-2.5 focus:outline-none" aria-label="FinSoft IT Consulting Beranda">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="finsoft-nav-grad-top" x1="16" y1="8" x2="58" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B63CE" />
+                <stop offset="100%" stop-color="#1993F0" />
+              </linearGradient>
+              <linearGradient id="finsoft-nav-grad-mid" x1="16" y1="28" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B63CE" />
+                <stop offset="100%" stop-color="#1993F0" />
+              </linearGradient>
+            </defs>
+            <path d="M16 42L27 33V48C27 53.5 22.5 58 17 58H16V42Z" fill="#0F203D" />
+            <path d="M16 39L29 28H48L42.5 36.2C40.8 38.7 38 40.2 35 40.2H16V39Z" fill="url(#finsoft-nav-grad-mid)" />
+            <path d="M16 20C16 13.4 21.4 8 28 8H56L49.2 18.2C47.5 20.7 44.7 22.2 41.7 22.2H29.5L16 33.5V20Z" fill="url(#finsoft-nav-grad-top)" />
+          </svg>
+          <div class="leading-none">
+            <div class="text-[18px] font-bold tracking-tight">
+              <span class="text-navy">Fin</span><span class="text-royal">Soft</span>
+            </div>
+            <div class="font-mono text-[9px] tracking-[0.22em] text-muted uppercase mt-0.5">
+              IT Consulting
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-[14px] text-muted">
+          <a href="#layanan" class="hover:text-navy transition-colors">Layanan</a>
+          <a href="#produk" class="hover:text-navy transition-colors">Produk</a>
+          <a href="#ulasan" class="hover:text-navy transition-colors">Ulasan</a>
+          <a href="#cara-kerja" class="hover:text-navy transition-colors">Cara Kerja</a>
+          <a href="#profil" class="hover:text-navy transition-colors">Profil</a>
+        </nav>
+
+        <!-- Action -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openContactModal('Custom Software')"
+            class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-[3px] bg-navy hover:bg-royal text-white text-[13px] font-medium transition-colors">
+            Diskusi Proyek
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+            class="md:hidden p-2 rounded-[3px] border border-line text-navy hover:bg-surface transition-colors">
+            <svg id="ico-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg id="ico-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-line px-5 py-4 space-y-1">
+      <a href="#layanan" class="mobile-nav-link block py-2.5 text-sm text-navy">Layanan</a>
+      <a href="#produk" class="mobile-nav-link block py-2.5 text-sm text-navy">Produk</a>
+      <a href="#ulasan" class="mobile-nav-link block py-2.5 text-sm text-navy">Ulasan</a>
+      <a href="#cara-kerja" class="mobile-nav-link block py-2.5 text-sm text-navy">Cara Kerja</a>
+      <a href="#profil" class="mobile-nav-link block py-2.5 text-sm text-navy">Profil</a>
+      <div class="pt-3">
+        <button type="button" onclick="openContactModal('Custom Software')"
+          class="mobile-nav-link w-full py-2.5 rounded-[3px] bg-navy text-white text-sm font-medium">
+          Diskusi Proyek
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO                                                                  -->
+  <!-- ===================================================================== -->
+  <section class="bg-white border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+
+        <!-- Left: Direct Positioning -->
+        <div class="lg:col-span-7 space-y-7">
+          <p class="font-mono text-[11px] tracking-[0.16em] uppercase text-royal">
+            Ideas. Systems. Real Impact.
+          </p>
+
+          <h1 class="text-[32px] sm:text-[44px] lg:text-[48px] font-semibold tracking-[-0.03em] leading-[1.12] text-navy">
+            Pengembangan aplikasi dan sistem bisnis, langsung bersama engineer berpengalaman.
+          </h1>
+
+          <p class="text-[16px] sm:text-[17px] text-muted leading-[1.7] max-w-[560px]">
+            Finsoftindo adalah praktik konsultasi IT dan studio perangkat lunak yang dipimpin Muhammad Rizky Arifin. Berpengalaman lebih dari 10 tahun di industri perangkat lunak dan saat ini bekerja sebagai Senior Android Engineer di Audiospace, Swiss.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button type="button" onclick="openContactModal('Custom Software')"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[3px] bg-royal hover:bg-[#0953AE] text-white text-[14px] font-medium transition-colors">
+              <span>Jadwalkan Diskusi</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="#produk"
+              class="inline-flex items-center gap-1.5 px-2 py-3 text-[14px] font-medium text-navy hover:text-royal transition-colors">
+              <span>Lihat produk yang kami bangun</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <!-- Quiet Factual Fact Strip -->
+          <dl class="pt-8 mt-4 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5">
+            <div>
+              <dt class="text-[12px] text-muted">Pengalaman</dt>
+              <dd class="mt-1 text-[14px] font-medium text-navy">10+ tahun di IT</dd>
+            </div>
+            <div>
+              <dt class="text-[12px] text-muted">Saat ini</dt>
+              <dd class="mt-1 text-[14px] font-medium text-navy">Audiospace, Swiss</dd>
+            </div>
+            <div>
+              <dt class="text-[12px] text-muted">Profil karier</dt>
+              <dd class="mt-1">
+                <a href="https://www.linkedin.com/in/muhammad-rizky-arifin-409326161/" target="_blank" rel="noopener noreferrer"
+                  class="text-[14px] font-medium text-navy hover:text-royal underline decoration-line underline-offset-4 hover:decoration-royal transition-colors">
+                  LinkedIn &#8599;
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[12px] text-muted">Riwayat proyek</dt>
+              <dd class="mt-1">
+                <a href="https://www.upwork.com/freelancers/~01cb4c5a1c38f72ca2" target="_blank" rel="noopener noreferrer"
+                  class="text-[14px] font-medium text-navy hover:text-royal underline decoration-line underline-offset-4 hover:decoration-royal transition-colors">
+                  Upwork &#8599;
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right: Clean Editorial Studio Portrait -->
+        <div class="lg:col-span-5">
+          <figure class="max-w-[400px] mx-auto lg:ml-auto">
+            <div class="relative overflow-hidden rounded-[3px] border border-line bg-gradient-to-b from-[#F5F8FC] to-[#E8EFF7] aspect-[4/5] flex items-end justify-center pt-5 px-2">
+              <div class="pointer-events-none absolute inset-0 portrait-grid-fade"></div>
+              <img
+                id="founder-photo"
+                src="./founder-cutout.png"
+                alt="Muhammad Rizky Arifin, Founder dan Principal Engineer FinSoft IT Consulting"
+                class="relative z-10 w-full h-full object-contain object-bottom select-none"
+              />
+            </div>
+            <figcaption class="mt-3.5 flex items-baseline justify-between gap-4">
+              <div>
+                <p class="text-[13px] font-semibold text-navy">Muhammad Rizky Arifin</p>
+                <p class="text-[12px] text-muted mt-0.5">Founder &amp; Principal Engineer</p>
+              </div>
+              <span class="font-mono text-[11px] text-muted">Jakarta / Swiss</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SERVICES — Editorial Split Ledger (No Repetitive 3-Box Grid)          -->
+  <!-- ===================================================================== -->
+  <section id="layanan" class="bg-white border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- Sticky Left Summary -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-royal">Layanan</p>
+          <h2 class="text-[26px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.2] text-navy">
+            Fokus pada sistem yang benar-benar dipakai tim Anda.
+          </h2>
+          <p class="text-[15px] text-muted leading-[1.65] pt-1">
+            Kami membantu perusahaan dan pemilik usaha merancang, membangun, dan merapikan sistem digital tanpa kerumitan teknis yang tidak perlu.
+          </p>
+        </div>
+
+        <!-- Right Ledger Rows -->
+        <div class="lg:col-span-8 divide-y divide-line border-t border-b border-line">
+          <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+            <div class="sm:col-span-5">
+              <h3 class="text-[17px] font-semibold text-navy">Custom Software &amp; Web App</h3>
+              <p class="font-mono text-[11px] text-muted mt-1.5">Next.js &middot; React &middot; PostgreSQL</p>
+            </div>
+            <p class="sm:col-span-7 text-[15px] text-muted leading-[1.65]">
+              Pembuatan sistem operasional internal, dashboard manajemen, portal pelanggan, hingga aplikasi bisnis yang disesuaikan dengan alur kerja perusahaan Anda.
+            </p>
+          </div>
+
+          <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+            <div class="sm:col-span-5">
+              <h3 class="text-[17px] font-semibold text-navy">Aplikasi Mobile (Android &amp; iOS)</h3>
+              <p class="font-mono text-[11px] text-muted mt-1.5">Android &middot; iOS &middot; Cross-Platform &middot; PWA</p>
+            </div>
+            <p class="sm:col-span-7 text-[15px] text-muted leading-[1.65]">
+              Pengembangan dari nol maupun perbaikan aplikasi Android dan iOS yang sudah berjalan, mencakup arsitektur kode, optimasi performa, integrasi API, hingga rilis ke Play Store dan App Store.
+            </p>
+          </div>
+
+          <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+            <div class="sm:col-span-5">
+              <h3 class="text-[17px] font-semibold text-navy">Konsultasi IT &amp; Arsitektur</h3>
+              <p class="font-mono text-[11px] text-muted mt-1.5">Audit Sistem &middot; Perancangan MVP &middot; Advisory</p>
+            </div>
+            <p class="sm:col-span-7 text-[15px] text-muted leading-[1.65]">
+              Review teknis sebelum Anda berinvestasi membangun sistem, pemilihan teknologi yang masuk akal secara biaya, serta pendampingan langsung untuk tim internal.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT PORTFOLIO — Deep Navy Architectural Band                      -->
+  <!-- ===================================================================== -->
+  <section id="produk" class="bg-navy text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/15">
+        <div class="max-w-xl space-y-3">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-cyanbrand">Produk Sendiri</p>
+          <h2 class="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.2] text-white">
+            Selain mengerjakan proyek klien, kami membangun produk SaaS mandiri.
+          </h2>
+        </div>
+        <p class="text-[14px] text-slate-300 max-w-sm leading-relaxed">
+          Membangun produk sendiri membuat kami terbiasa memikirkan sisi operasional bisnis, bukan sekadar menyelesaikan fitur.
+        </p>
+      </div>
+
+      <div class="divide-y divide-white/12">
+        <!-- HitungUntung -->
+        <div class="py-8 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div class="lg:col-span-4 space-y-1">
+            <div class="flex items-center gap-3">
+              <h3 class="text-[20px] font-semibold text-white">HitungUntung</h3>
+              <span class="font-mono text-[11px] text-emerald-300">Live</span>
+            </div>
+            <p class="font-mono text-[12px] text-slate-400">hitunguntung.online</p>
+          </div>
+          <p class="lg:col-span-5 text-[15px] text-slate-300 leading-[1.65]">
+            Aplikasi operasional dan hitung profit untuk UMKM F&amp;B. Membantu pemilik usaha menghitung HPP bahan baku, memantau margin per menu, dan merapikan pencatatan arus kas harian.
+          </p>
+          <div class="lg:col-span-3 lg:text-right">
+            <a href="https://hitunguntung.online/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[13px] font-medium text-white hover:text-cyanbrand border-b border-white/30 hover:border-cyanbrand pb-1 transition-colors">
+              <span>Kunjungi hitunguntung.online</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sasana -->
+        <div class="py-8 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div class="lg:col-span-4 space-y-1">
+            <div class="flex items-center gap-3">
+              <h3 class="text-[20px] font-semibold text-white">Sasana</h3>
+              <span class="font-mono text-[11px] text-cyanbrand">Pre-Launch</span>
+            </div>
+            <p class="font-mono text-[12px] text-slate-400">sasana-id.vercel.app</p>
+          </div>
+          <p class="lg:col-span-5 text-[15px] text-slate-300 leading-[1.65]">
+            Platform operasional white-label untuk gym, sasana tinju, Muaythai, dan bela diri. Menangani booking kelas, absensi QR check-in, verifikasi pembayaran, dan pengelolaan member aktif.
+          </p>
+          <div class="lg:col-span-3 lg:text-right">
+            <a href="https://sasana-id.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[13px] font-medium text-white hover:text-cyanbrand border-b border-white/30 hover:border-cyanbrand pb-1 transition-colors">
+              <span>Kunjungi sasana-id.vercel.app</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Finsoftindo Labs -->
+        <div class="py-8 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div class="lg:col-span-4 space-y-1">
+            <div class="flex items-center gap-3">
+              <h3 class="text-[20px] font-semibold text-white">Finsoftindo Labs</h3>
+              <span class="font-mono text-[11px] text-slate-400">Inkubasi</span>
+            </div>
+            <p class="font-mono text-[12px] text-slate-400">Eksplorasi Produk Vertikal</p>
+          </div>
+          <p class="lg:col-span-8 text-[15px] text-slate-300 leading-[1.65]">
+            Ruang eksperimen internal untuk menguji ide produk digital dari masalah lapangan. Dibangun kecil terlebih dahulu, diuji langsung bersama pengguna nyata, lalu dikembangkan bertahap.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- UPWORK CLIENT REVIEWS — Custom 2 + 3 Editorial Grid (Zero Filler Box) -->
+  <!-- ===================================================================== -->
+  <section id="ulasan" class="bg-surface border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-xl space-y-3">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-royal">Ulasan Klien</p>
+          <h2 class="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.2] text-navy">
+            Catatan langsung dari klien internasional di Upwork.
+          </h2>
+        </div>
+
+        <a href="https://www.upwork.com/freelancers/~01cb4c5a1c38f72ca2" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-[13px] font-medium text-navy hover:text-royal border-b border-navy/30 hover:border-royal pb-1 shrink-0 transition-colors">
+          <span>Verifikasi seluruh riwayat di Upwork</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <!-- Rendered cleanly from UPWORK_REVIEWS: 2 detailed reviews on top + 3 concise reviews below -->
+      <div id="upwork-reviews-root" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- WORKING PRINCIPLES & FOUNDER — Direct, Non-Repetitive                 -->
+  <!-- ===================================================================== -->
+  <section id="cara-kerja" class="bg-white border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="max-w-xl space-y-3 mb-14">
+        <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-royal">Cara Kerja</p>
+        <h2 class="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.2] text-navy">
+          Sederhana, tertulis jelas, dan tanpa perantara.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+        <div class="pt-5 border-t border-navy/20 space-y-2.5">
+          <span class="font-mono text-[11px] text-muted">01</span>
+          <h3 class="text-[15px] font-semibold text-navy">Diskusi langsung dengan engineer</h3>
+          <p class="text-[14px] text-muted leading-[1.65]">
+            Anda berbicara langsung dengan orang yang merancang dan menulis kodenya, jadi tidak ada informasi yang hilang di tengah jalan.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-navy/20 space-y-2.5">
+          <span class="font-mono text-[11px] text-muted">02</span>
+          <h3 class="text-[15px] font-semibold text-navy">Ruang lingkup &amp; biaya di depan</h3>
+          <p class="text-[14px] text-muted leading-[1.65]">
+            Sebelum pengerjaan dimulai, fitur utama, perkiraan waktu, dan rincian biaya disepakati secara tertulis dan realistis.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-navy/20 space-y-2.5">
+          <span class="font-mono text-[11px] text-muted">03</span>
+          <h3 class="text-[15px] font-semibold text-navy">Progres bisa dicek berkala</h3>
+          <p class="text-[14px] text-muted leading-[1.65]">
+            Pekerjaan dibagi per tahap yang bisa langsung Anda uji, sehingga penyesuaian bisa dilakukan lebih cepat sebelum rilis.
+          </p>
+        </div>
+
+        <div class="pt-5 border-t border-navy/20 space-y-2.5">
+          <span class="font-mono text-[11px] text-muted">04</span>
+          <h3 class="text-[15px] font-semibold text-navy">Dokumentasi &amp; serah terima rapi</h3>
+          <p class="text-[14px] text-muted leading-[1.65]">
+            Kode sumber, dokumentasi teknis, dan panduan penggunaan diserahkan utuh agar sistem mudah dilanjutkan kapan pun dibutuhkan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOUNDER PROFILE (#profil)                                             -->
+  <!-- ===================================================================== -->
+  <section id="profil" class="bg-surface border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <div class="lg:col-span-7 space-y-5">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-royal">Tentang Pendiri</p>
+          <h2 class="text-[26px] sm:text-[30px] font-semibold tracking-[-0.025em] text-navy">
+            Muhammad Rizky Arifin
+          </h2>
+          <p class="text-[15px] sm:text-[16px] text-muted leading-[1.75]">
+            Lebih dari 10 tahun bekerja di pengembangan aplikasi mobile, web, dan arsitektur perangkat lunak. Saat ini berkarier sebagai Senior Android Engineer di Audiospace (Swiss) sambil memimpin Finsoftindo untuk proyek konsultasi, pembuatan sistem custom, dan pengembangan produk SaaS sendiri.
+          </p>
+          <p class="text-[15px] sm:text-[16px] text-muted leading-[1.75]">
+            Prinsip kerja kami sederhana: jujur soal estimasi, tidak melebih-lebihkan hal teknis, dan memastikan setiap sistem yang dibangun benar-benar memudahkan operasional bisnis klien dalam jangka panjang.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 lg:pt-9 divide-y divide-line border-t border-b border-line">
+          <a href="https://www.linkedin.com/in/muhammad-rizky-arifin-409326161/" target="_blank" rel="noopener noreferrer"
+            class="group py-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[14px] font-semibold text-navy group-hover:text-royal transition-colors">LinkedIn</p>
+              <p class="text-[13px] text-muted mt-0.5">Riwayat karier di Audiospace (Swiss) &amp; pengalaman 10+ tahun</p>
+            </div>
+            <span class="text-muted group-hover:text-royal transition-colors" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a href="https://www.upwork.com/freelancers/~01cb4c5a1c38f72ca2" target="_blank" rel="noopener noreferrer"
+            class="group py-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[14px] font-semibold text-navy group-hover:text-royal transition-colors">Upwork</p>
+              <p class="text-[13px] text-muted mt-0.5">Profil freelancer dan ulasan klien internasional terverifikasi</p>
+            </div>
+            <span class="text-muted group-hover:text-royal transition-colors" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CLOSING CTA & FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <section class="bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-16 border-b border-line">
+        <div class="max-w-xl space-y-2.5">
+          <h2 class="text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.2] text-navy">
+            Punya proyek atau butuh masukan teknis?
+          </h2>
+          <p class="text-[15px] text-muted leading-relaxed">
+            Ceritakan kebutuhan atau kendala sistem Anda saat ini. Kita bisa mulai dari diskusi singkat lewat WhatsApp, tanpa komitmen di awal.
+          </p>
+        </div>
+        <button type="button" onclick="openContactModal('Custom Software')"
+          class="w-full sm:w-auto px-6 py-3.5 rounded-[3px] bg-royal hover:bg-[#0953AE] text-white text-[14px] font-medium shrink-0 transition-colors">
+          Mulai Diskusi via WhatsApp &rarr;
+        </button>
+      </div>
+
+      <footer class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-muted">
+        <div class="flex items-center gap-3">
+          <span class="font-semibold text-navy">FinSoft IT Consulting</span>
+          <span class="text-line">/</span>
+          <span>Finsoftindo &copy; 2026</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="#layanan" class="hover:text-navy transition-colors">Layanan</a>
+          <a href="#produk" class="hover:text-navy transition-colors">Produk</a>
+          <a href="#ulasan" class="hover:text-navy transition-colors">Ulasan</a>
+          <a href="https://www.linkedin.com/in/muhammad-rizky-arifin-409326161/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">LinkedIn</a>
+          <a href="https://www.upwork.com/freelancers/~01cb4c5a1c38f72ca2" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">Upwork</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- WHATSAPP CONSULTATION MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-navy/55 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="handleModalBackdrop(event)" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto bg-white border border-line rounded-[4px] shadow-2xl p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-line">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-royal">FinSoft IT Consulting</p>
+          <h3 id="modal-title" class="text-[20px] font-semibold text-navy mt-1">Diskusi Proyek</h3>
+        </div>
+        <button type="button" onclick="closeContactModal()" aria-label="Tutup modal"
+          class="p-1.5 rounded-[3px] border border-line text-muted hover:text-navy hover:bg-surface transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="contact-form" onsubmit="handleWhatsAppSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label for="cf-name" class="block text-[12px] font-medium text-navy mb-1.5">Nama</label>
+          <input id="cf-name" type="text" required placeholder="Contoh: Budi Santoso"
+            class="w-full px-3 py-2.5 rounded-[3px] bg-white border border-line text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-royal" />
+        </div>
+
+        <div>
+          <label for="cf-company" class="block text-[12px] font-medium text-navy mb-1.5">Perusahaan / Usaha</label>
+          <input id="cf-company" type="text" required placeholder="Contoh: PT Maju Bersama"
+            class="w-full px-3 py-2.5 rounded-[3px] bg-white border border-line text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-royal" />
+        </div>
+
+        <div>
+          <label for="cf-topic" class="block text-[12px] font-medium text-navy mb-1.5">Jenis Kebutuhan</label>
+          <select id="cf-topic"
+            class="w-full px-3 py-2.5 rounded-[3px] bg-white border border-line text-sm text-navy focus:outline-none focus:border-royal">
+            <option value="Custom Software">Custom Software &amp; Web App</option>
+            <option value="Mobile App (Android &amp; iOS)">Aplikasi Mobile (Android &amp; iOS)</option>
+            <option value="IT Consulting">Konsultasi IT &amp; Arsitektur</option>
+            <option value="Kemitraan Produk">Produk (HitungUntung / Sasana)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cf-notes" class="block text-[12px] font-medium text-navy mb-1.5">Ringkasan Kebutuhan</label>
+          <textarea id="cf-notes" rows="3" required placeholder="Ceritakan singkat kebutuhan sistem, kendala saat ini, atau target waktu..."
+            class="w-full px-3 py-2.5 rounded-[3px] bg-white border border-line text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-royal resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="submit"
+            class="py-2.5 px-4 rounded-[3px] bg-royal hover:bg-[#0953AE] text-white text-[13px] font-medium transition-colors">
+            Kirim via WhatsApp
+          </button>
+          <button type="button" onclick="handleCopyMessage()"
+            class="py-2.5 px-4 rounded-[3px] bg-surface hover:bg-slate-100 border border-line text-navy text-[13px] font-medium transition-colors">
+            Salin Pesan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT                                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Ganti dengan nomor WhatsApp bisnis Anda (format internasional tanpa tanda +)
+    const WHATSAPP_NUMBER = '6281234567890';
+
+    /**
+     * Ulasan klien terverifikasi dari profil Upwork Muhammad Rizky Arifin:
+     * https://www.upwork.com/freelancers/~01cb4c5a1c38f72ca2
+     */
+    const UPWORK_REVIEWS = [
+      {
+        quote: 'Rizky. I want to sincerely thank you for your great work on the app. Step by step, you handled everything with a very professional approach. You were always communicative, clear, and cooperative, and your ability to find the right solutions showed real intelligence and skill. I truly appreciate your effort and dedication. Looking forward to working with you again.',
+        client: 'Abdalla',
+        country: 'Egypt',
+        flag: '🇪🇬',
+        meta: 'Upwork Client • 5.0 ★',
+        featured: true
+      },
+      {
+        quote: 'Muhammad did an excellent job; all tasks were completed on time and in full compliance with the design objectives. He was always available and answered all my questions. I would like to give special praise for the documentation provided.',
+        client: 'Roberto',
+        country: 'Portugal',
+        flag: '🇵🇹',
+        meta: 'Upwork Client • 5.0 ★',
+        featured: true
+      },
+      {
+        quote: 'Rizky is an outstanding Android Expert, any development or fixes he is 100% honest and has great Integrity',
+        client: 'Suhail',
+        country: 'United Kingdom',
+        flag: '🇬🇧',
+        meta: 'Upwork Client • 5.0 ★',
+        featured: false
+      },
+      {
+        quote: 'Rizky handled the job successfully and efficiently, highly skilled android expert',
+        client: 'Suhail',
+        country: 'United Kingdom',
+        flag: '🇬🇧',
+        meta: 'Repeat Client • 5.0 ★',
+        featured: false
+      },
+      {
+        quote: 'Fantastic work fixing our android apps, thank you',
+        client: 'Gary',
+        country: 'UAE',
+        flag: '🇦🇪',
+        meta: 'Upwork Client • 5.0 ★',
+        featured: false
+      }
+    ];
+
+    function renderReviewCard(item, isFeatured) {
+      return `
+        <article class="bg-white border border-line rounded-[3px] ${isFeatured ? 'p-7 sm:p-8' : 'p-6 sm:p-7'} flex flex-col justify-between gap-6">
+          <p class="${isFeatured ? 'text-[15px] sm:text-[16px] leading-[1.7]' : 'text-[14px] sm:text-[15px] leading-[1.65]'} text-navy">
+            &ldquo;${item.quote}&rdquo;
+          </p>
+          <div class="pt-4 border-t border-line flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-base leading-none" role="img" aria-label="${item.country}">${item.flag}</span>
+              <div>
+                <p class="text-[13px] font-semibold text-navy leading-tight">${item.client}, ${item.country}</p>
+                <p class="font-mono text-[11px] text-muted mt-0.5">${item.meta}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderUpworkReviews() {
+      const root = document.getElementById('upwork-reviews-root');
+      if (!root) return;
+
+      const featured = UPWORK_REVIEWS.filter((r) => r.featured);
+      const compact = UPWORK_REVIEWS.filter((r) => !r.featured);
+
+      let html = '';
+      if (featured.length) {
+        html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${featured.map((item) => renderReviewCard(item, true)).join('')}</div>`;
+      }
+      if (compact.length) {
+        html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">${compact.map((item) => renderReviewCard(item, false)).join('')}</div>`;
+      }
+      root.innerHTML = html;
+    }
+
+    function showToast(message) {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-[3px] bg-navy text-white text-xs font-medium shadow-lg';
+      el.textContent = message;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    function openContactModal(topic = 'Custom Software') {
+      const modal = document.getElementById('contactModal');
+      const select = document.getElementById('cf-topic');
+      if (select) select.value = topic;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'contactModal') closeContactModal();
+    }
+
+    function buildFormattedMessage() {
+      const name = (document.getElementById('cf-name')?.value || '').trim();
+      const company = (document.getElementById('cf-company')?.value || '').trim();
+      const topic = document.getElementById('cf-topic')?.value || 'Custom Software';
+      const notes = (document.getElementById('cf-notes')?.value || '').trim();
+
+      return [
+        'Halo FinSoft IT Consulting (Finsoftindo),',
+        '',
+        `Nama: ${name || '-'}`,
+        `Perusahaan / Usaha: ${company || '-'}`,
+        `Jenis Kebutuhan: ${topic}`,
+        `Ringkasan Kebutuhan: ${notes || '-'}`,
+        '',
+        'Apakah kita bisa menjadwalkan diskusi singkat? Terima kasih.'
+      ].join('\n');
+    }
+
+    function handleWhatsAppSubmit(e) {
+      e.preventDefault();
+      const msg = buildFormattedMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Membuka WhatsApp...');
+    }
+
+    function handleCopyMessage() {
+      const name = (document.getElementById('cf-name')?.value || '').trim();
+      const notes = (document.getElementById('cf-notes')?.value || '').trim();
+      if (!name && !notes) {
+        showToast('Isi nama atau ringkasan kebutuhan terlebih dahulu.');
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = buildFormattedMessage();
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Pesan berhasil disalin.');
+      } catch (err) {
+        showToast('Gagal menyalin pesan.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUpworkReviews();
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const icoOpen = document.getElementById('ico-menu-open');
+      const icoClose = document.getElementById('ico-menu-close');
+
+      if (menuBtn && mobileMenu) {
+        const setMenu = (open) => {
+          mobileMenu.classList.toggle('hidden', !open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+          if (icoOpen) icoOpen.classList.toggle('hidden', open);
+          if (icoClose) icoClose.classList.toggle('hidden', !open);
+        };
+        menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setMenu(false));
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeContactModal();
+      });
+    });
+  </script>
+</body>
+</html>
